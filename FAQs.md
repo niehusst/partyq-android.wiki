@@ -1,5 +1,3 @@
-# FAQs
-
 * **How many people can connect to one party?**
 
 It depends on how guests are connected to the host device. partyq has two ways of connecting users: Bluetooth and Wi-Fi. The number of Bluetooth connections is greatly limited by hardware ability, and usually, only 3-4 connections (including party guests and any other Bluetooth devices the host may be connected to) can be maintained at once before connections start getting kicked. 
