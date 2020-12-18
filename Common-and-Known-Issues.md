@@ -1,5 +1,3 @@
-# Common and Known Issues
-
 * **Images won't load**
 
 This is often an unfortunate side effect of being connected to the host device via wifi. Since the guest's Wi-Fi connection is being occupied connecting them to the host device, the guest device isn't connected to the Wi-Fi network and thus cannot load images from the internet. Switching to only Bluetooth connections would greatly limit party size, so it isn't a viable solution. At the moment, this is not a problem we are working on fixing.
