@@ -21,3 +21,9 @@ Alternatively, Spotify could be temporarily blocking searches if too many are be
 Be sure that you are close enough to the host; within 100 meters and/or you are connected to the same Wi-Fi network and router as them. 
 
 If that wasn't your problem, it may just have taken the guest device so long to detect the host's party (20+ seconds), that partyq incorrectly assumed that there was no party matching the input code and stopped searching. Usually, trying again will result in finding the party much more quickly. If you encounter this issue consistently, let us know; we may consider increasing the maximum amount of time partyq will search for a party.
+
+* **When a new song starts, sometimes a bit of a different song plays for a second**
+
+This is due to the current limitations of the Spotify developer SDK which partyq uses to play music; it currently does not notify partyq when a song ends, and will automatically start playing another (random) song. partyq deals with this by checking if the currently playing song is the song we expect it to be (the next in the queue), if not we will tell Spotify to play the correct one. A little lag in the process is what leads to the start of a random song occasionally being heard between songs. 
+
+The Spotify developer SDK is still in beta, so it is possible that updates could allow this issue to be fixed or further mitigated in the future.
