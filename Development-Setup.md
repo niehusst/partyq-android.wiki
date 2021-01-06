@@ -12,18 +12,23 @@ You can use whatever IDE you prefer, though I highly recommend Android Studio (v
 ### 3. Create Secrets files
 For security purposes, there are a couple of necessary/important files that I did not include in git. Telling you about their existence may decrease the security of these files a bit, but you can't do development without them... so...
 
-The first and most important file, is `partyq/app/src/main/jni/keys.c`. This C file contains the base64 encoded Client ID that lets you authenticate with Spotify AppRemote. The file should look as follows (obviously substituting your own encoded client ID):
+The first and most important file, is `partyq/app/src/main/jni/keys.c`. This C file contains the base64 encoded Client ID and Client Secret that lets you authenticate with Spotify AppRemote and obtain OAuth tokens for the Spotify API. The file should look as follows (obviously substituting your own encoded client ID and secret):
 ```
 #include <jni.h>
 
 JNIEXPORT jstring JNICALL
-Java_com_niehusst_partyq_services_KeyFetchService_00024Companion_getSpotifyClientKey(JNIEnv *env, jobject instance) {
-    return (*env)->  NewStringUTF(env, "your base64 encoded key here");
+Java_com_niehusst_partyq_services_KeyFetchService_00024Companion_getSpotifyClientId(JNIEnv *env, jobject instance) {
+    return (*env)->  NewStringUTF(env, "your base64 encoded Spotify Client ID here");
+}
+
+JNIEXPORT jstring JNICALL
+Java_com_niehusst_partyq_services_KeyFetchService_00024Companion_getSpotifyClientSecret(JNIEnv *env, jobject thiz) {
+    return (*env)-> NewStringUTF(env, "your base64 encoded Spotify Client Secret here");
 }
 ```
-To get a Client ID from Spotify, you will have to have a Spotify account (it can be a free account, though a premium account will be invaluable in testing any code you write for the app). Login to their [developer page](https://developer.spotify.com/dashboard/login) with your Spotify account, and create a project. Then you should follow the Spotify Developer guide for registering your app ([https://developer.spotify.com/documentation/android/quick-start/](https://developer.spotify.com/documentation/android/quick-start/)), so that Spotify will recognize your clone of the partyq app.
+To get a Client ID and Client Secret from Spotify, you will have to have a Spotify account (it can be a free account, though a premium account will be invaluable in testing any code you write for the app). Login to their [developer page](https://developer.spotify.com/dashboard/login) with your Spotify account, and create a project. Then you should follow the Spotify Developer guide for registering your app ([https://developer.spotify.com/documentation/android/quick-start/](https://developer.spotify.com/documentation/android/quick-start/)), so that Spotify will recognize your clone of the partyq app.
 
-Once you have your Spotify Client ID, you can convert it to base 64 in the terminal with `echo "your key" | base64`. Then just paste the stdout result into the string in `keys.c`.
+Once you have your Spotify Client ID and Secret, you can convert them to base 64 in the terminal with `echo "your secret thingy" | base64`. Then just paste the stdout result into the string in `keys.c`.
 
 The second secret file is only for if you wanted to try making a release build. You would need to create a new `.jks` keystore file using either the Android Studio GUI or the `keytool` CLI. Then, you will have to create either a `keystore.properties` file containing the following info (subbing in relevant data from the keystore file you created):
 ```
@@ -37,8 +42,3 @@ or set those same values as environment variables.
 ## You're done!
 Once you have all that set up, you should be able to build and run the app.
 
-
-
-
-Spotify dev account && fingerprint-> (can they do that?? theyd have to put in same exact sha1 and package name) <- not a problem if they have diff signing keys
-keys.c
