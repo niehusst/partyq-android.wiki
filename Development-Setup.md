@@ -26,7 +26,7 @@ Java_com_niehusst_partyq_services_KeyFetchService_00024Companion_getSpotifyClien
     return (*env)-> NewStringUTF(env, "your base64 encoded Spotify Client Secret here");
 }
 ```
-To get a Client ID and Client Secret from Spotify, you will have to have a Spotify account (it can be a free account, though a premium account will be invaluable in testing any code you write for the app). Login to their [developer page](https://developer.spotify.com/dashboard/login) with your Spotify account, and create a project. Then you should follow the Spotify Developer guide for registering your app ([https://developer.spotify.com/documentation/android/quick-start/](https://developer.spotify.com/documentation/android/quick-start/)), so that Spotify will recognize your clone of the partyq app.
+To get a Client ID and Client Secret from Spotify, you will have to have a Spotify account (it can be a free account, though a premium account will be invaluable in testing any code you write for the app). Login to their [developer page](https://developer.spotify.com/dashboard/login) with your Spotify account, and create a project. Then you should follow the [Spotify Developer](https://developer.spotify.com/documentation/android/quick-start/) guide for registering your app, so that Spotify will recognize your clone of the partyq app.
 
 Once you have your Spotify Client ID and Secret, you can convert them to base 64 in the terminal with `echo "your secret thingy" | base64`. Then just paste the stdout result into the string in `keys.c`.
 
