@@ -3,7 +3,7 @@ While contributing may not necessarily require being able to run the app, I'd sa
 ### 1. Clone the Repository
 Use git (assuming you already have git installed) to clone the repo to your desired location in your file system.
 ```
-https://github.com/niehusst/partyq.git
+git clone https://github.com/niehusst/partyq.git
 ```
 
 ### 2. Open your IDE
