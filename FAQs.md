@@ -10,7 +10,7 @@ Contact us with your feature request and we'll consider adding it to the app! We
 
 * **Is partyq available on iPhone?**
 
-Sorry, no.
+Not until I learn iOS development.
 
 * **How close do guests have to be to the host to connect to the party?**
 
