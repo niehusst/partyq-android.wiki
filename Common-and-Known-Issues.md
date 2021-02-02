@@ -1,10 +1,10 @@
 * **Images won't load**
 
-This is often an unfortunate side effect of being connected to the host device via wifi. Since the guest's Wi-Fi connection is being occupied connecting them to the host device, the guest device isn't connected to the Wi-Fi network and thus cannot load images from the internet. Switching to only Bluetooth connections would greatly limit party size, so it isn't a viable solution. At the moment, this is not a problem we are working on fixing.
+This is often an unfortunate side effect of being connected to the host device via wifi. Since the guest's Wi-Fi connection is being occupied connecting them to the host device, the guest device isn't connected to the Wi-Fi network and thus cannot load images from the internet. Switching to only Bluetooth connections would greatly limit party size, so it isn't a viable solution. At the moment, this is not an issue we are working on fixing.
 
-* **Spotify suddenly stopped responding/playing music**
+* **Spotify suddenly stopped playing music even though there are still songs in the queue**
 
-It is a known problem that partyq's connection to Spotify can sometimes be severed randomly. We are currently working on a way to reconnect to Spotify after such an error.
+Sometimes, Spotify will fail to execute/miss the command to play the next song and will be left playing no song. A work-around has been rigged to restart the song if the host presses pause and then play again in the partyq app. If this does not work for you, please send us a bug report.
 
 * **I was randomly disconnected from the party**
 
