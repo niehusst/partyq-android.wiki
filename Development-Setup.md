@@ -3,7 +3,7 @@ While contributing may not necessarily require being able to run the app, I'd sa
 ### 1. Clone the Repository
 Use git (assuming you already have git installed) to clone the repo to your desired location in your file system.
 ```
-git clone https://github.com/niehusst/partyq.git
+git clone https://github.com/niehusst/partyq-android.git
 ```
 
 ### 2. Open your IDE
@@ -12,7 +12,7 @@ You can use whatever IDE you prefer, though I highly recommend Android Studio (v
 ### 3. Create Secrets files
 For security purposes, there are a couple of necessary/important files that I did not include in git. Telling you about their existence may decrease the security of these files a bit, but you can't do development without them... so...
 
-The first and most important file, is `partyq/app/src/main/jni/keys.c`. This C file contains the base64 encoded Client ID and Client Secret that lets you authenticate with Spotify AppRemote and obtain OAuth tokens for the Spotify API. The file should look as follows (obviously substituting your own encoded client ID and secret):
+The first and most important file, is `partyq-android/app/src/main/jni/keys.c`. This C file contains the base64 encoded Client ID and Client Secret that lets you authenticate with Spotify AppRemote and obtain OAuth tokens for the Spotify API. The file should look as follows (obviously substituting your own encoded client ID and secret):
 ```
 #include <jni.h>
 
