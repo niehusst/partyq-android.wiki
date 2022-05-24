@@ -30,14 +30,14 @@ To get a Client ID and Client Secret from Spotify, you will have to have a Spoti
 
 Once you have your Spotify Client ID and Secret, you can convert them to base 64 in the terminal with `echo "your secret thingy" | base64`. Then just paste the stdout result into the string in `keys.c`.
 
-The second secret file is only for if you wanted to try making a release build. You would need to create a new `.jks` keystore file using either the Android Studio GUI or the `keytool` CLI. Then, you will have to create either a `keystore.properties` file containing the following info (subbing in relevant data from the keystore file you created):
+The second secret file is only for if you wanted to try making a release build (however, gradle sync may require you to create it anyway in order to build). You would need to create a new `.jks` keystore file using either the Android Studio GUI or the `keytool` CLI. Then, you will have to create either a `keystore.properties` file containing the following info (subbing in relevant data from the keystore file you created):
 ```
 PARTYQ_KEYSTORE_FILENAME=/path/to/partyq_keystore.jks
 PARTYQ_KEYSTORE_PASSWORD=keystorepass
 PARTYQ_KEY_ALIAS=release_alias
 PARTYQ_KEY_PASSWORD=keypass
 ```
-or set those same values as environment variables.
+or set those same values as environment variables. If you just need to create this dummy file to sync gradle, you can populate with the dummy values provided above.
 
 ## You're done!
 Once you have all that set up, you should be able to build and run the app.
